@@ -36,7 +36,7 @@ resource "aws_ecs_cluster_capacity_providers" "cluster" {
 
 module "container_1" {
   source  = "cloudposse/ecs-container-definition/aws"
-  version = "0.60.0"
+  version = "0.61.2"
 
   container_name  = "example"
   container_image = "hello-world:latest"
@@ -53,7 +53,7 @@ module "container_1" {
 
 module "container_2" {
   source  = "cloudposse/ecs-container-definition/aws"
-  version = "0.60.0"
+  version = "0.61.2"
 
   container_name  = "example-2"
   container_image = "hello-world:latest"
@@ -79,7 +79,7 @@ module "container_2" {
 #####
 module "alb" {
   source  = "umotif-public/alb/aws"
-  version = "~> 2.0"
+  version = "2.2.2"
 
   name_prefix        = "alb-example"
   load_balancer_type = "application"
@@ -113,7 +113,7 @@ resource "aws_security_group_rule" "alb_ingress_80" {
 }
 
 resource "aws_security_group_rule" "task_ingress_80" {
-  security_group_id        = module.fargate.service_sg_id
+  security_group_id        = one(module.fargate.service_sg_ids)
   type                     = "ingress"
   protocol                 = "tcp"
   from_port                = 80
