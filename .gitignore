@@ -6,4 +6,5 @@ terraform.tfstate
 *.tfstate*
 terraform.tfvars
 *.terraform.lock.hcl
+!examples/*/.terraform.lock.hcl
 *.vscode*

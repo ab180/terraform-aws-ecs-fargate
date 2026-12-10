@@ -17,7 +17,7 @@ data "aws_subnets" "all" {
 #####
 module "alb" {
   source  = "umotif-public/alb/aws"
-  version = "~> 2.0"
+  version = "2.2.2"
 
   name_prefix        = "alb-example"
   load_balancer_type = "application"
@@ -51,7 +51,7 @@ resource "aws_security_group_rule" "alb_ingress_80" {
 }
 
 resource "aws_security_group_rule" "task_ingress_80" {
-  security_group_id        = module.fargate.service_sg_id
+  security_group_id        = one(module.fargate.service_sg_ids)
   type                     = "ingress"
   protocol                 = "tcp"
   from_port                = 80
@@ -136,5 +136,5 @@ resource "aws_security_group_rule" "test_sg_ingress" {
   protocol                 = "tcp"
   from_port                = 3022
   to_port                  = 3022
-  source_security_group_id = module.fargate.service_sg_id
+  source_security_group_id = one(module.fargate.service_sg_ids)
 }
